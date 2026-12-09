@@ -3,7 +3,6 @@ conftest.py - Shared fixtures for SmartProctor test suite
 JWT-based auth (Bearer token), MongoDB backend, Flask on port 5000
 """
 import pytest
-import requests
 import os
 
 BASE_URL = os.getenv("BASE_URL", "http://localhost:5000")
@@ -18,6 +17,7 @@ STUDENT_PASSWORD = "student123"
 
 def get_token(email, password, role):
     """Login and return JWT token."""
+    requests = pytest.importorskip("requests")
     resp = requests.post(
         f"{BASE_URL}/api/auth/login",
         json={"email": email, "password": password, "selectedRole": role}
